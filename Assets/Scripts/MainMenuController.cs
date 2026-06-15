@@ -5,15 +5,15 @@ using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
 {
     [Header("Canvas")]
-    public GameObject canvaOpcionesPrincipales;
-    public GameObject canvaOpciones;
+    public GameObject canvaMenuPrincipal;
+    public GameObject canvaConfiguracion;
     public GameObject canvaCategorias;
     public GameObject canvaModosJuego;
     public GameObject canvaInstrucciones;
 
     void Start()  {
-        canvaOpcionesPrincipales.SetActive(true);
-        canvaOpciones.SetActive(false);
+        canvaMenuPrincipal.SetActive(true);
+        canvaConfiguracion.SetActive(false);
         canvaCategorias.SetActive(false);
         canvaModosJuego.SetActive(false);
         canvaInstrucciones.SetActive(false);
@@ -34,10 +34,20 @@ public class MainMenuController : MonoBehaviour
 
     public void seleccionarModoJuego()
     {
-        cambiarCanva(canvaOpcionesPrincipales, canvaModosJuego);
+        cambiarCanva(canvaMenuPrincipal, canvaModosJuego);
     }
 
     public void seleccionarCategoria(){
         cambiarCanva(canvaModosJuego, canvaCategorias);
     }
+
+    public void abrirOpciones()
+    {
+        cambiarCanva(canvaMenuPrincipal, canvaConfiguracion);
+    }
+    public void cerrarOpciones()
+    {
+        cambiarCanva(canvaConfiguracion, canvaMenuPrincipal);
+    }
+
 }
